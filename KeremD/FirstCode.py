@@ -1,0 +1,5 @@
+father_firstname=input("Enter the father's first name:")
+mother_firstname=input("Enter the mother's first name:")
+lastname=input("enter your last name:")
+print(f"father's full name: {father_firstname} {lastname}")
+print(f"mothers's full name:{mother_firstname} {lastname}")
