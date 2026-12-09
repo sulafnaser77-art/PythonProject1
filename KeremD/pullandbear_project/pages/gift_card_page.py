@@ -27,14 +27,14 @@ class GiftCard:
 
     #grt woman text
     def get_woman_text(self):
-        button_1 = self.page.get_by_role("button", name="Menu")
-        button_1.click()
+        menu_button = self.page.get_by_role("button", name="Menu")
+        menu_button.click()
         woman_title=self.page.get_by_role("link",name="WOMAN").inner_text()
         return woman_title
 
     def verify_man_title(self):
-        button_1 = self.page.get_by_role("button", name="Menu")
-        button_1.click()
+        menu_button = self.page.get_by_role("button", name="Menu")
+        menu_button.click()
         man_title=self.page.get_by_role("link",name="MAN").inner_text()
         return man_title
 
