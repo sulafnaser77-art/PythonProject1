@@ -1,3 +1,5 @@
+from itertools import count
+
 from KeremD.pullandbear_project.pages.gift_card_page import GiftCard
 
 
@@ -16,14 +18,15 @@ class TestGiftCard:
         page.goto("https://www.pullandbear.com/us/woman-n6417")
         gift_card_page = GiftCard(page)
         gift_card_page.gift_card_page()
-        gift_card_page.verify_three_buttons()
+        len_1=gift_card_page.verify_gift_card_taps()
+        assert len_1==3,"didnt sucssed"
         print("Test end from test")
 
     def test_woman_title(self,setup_playwright):
         page = setup_playwright
         page.goto("https://www.pullandbear.com/us/woman-n6417")
         gift_card_page = GiftCard(page)
-        woman_title=gift_card_page.verify_woman_title()
+        woman_title=gift_card_page.get_woman_text()
         assert woman_title=="WOMAN","test did not succeed "
         print("Test end from test")
 

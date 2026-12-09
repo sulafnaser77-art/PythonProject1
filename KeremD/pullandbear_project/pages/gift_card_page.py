@@ -4,23 +4,29 @@ class GiftCard:
         self.page = page
 
     def gift_card_page(self):
-     button_1=self.page.get_by_role("button",name="Menu")
-     button_1.click()
+     menu_button=self.page.get_by_role("button",name="Menu")
+     menu_button.click()
      card_gift_button=self.page.get_by_role("link",name="Gift Card")
      card_gift_button.click()
+#verify gift catd tabs
+# לקרוא לרשימה taps
 
-    def verify_three_buttons(self):
-        three_buttons=self.page.query_selector_all("[class='tab giftcard-module']")
-        buttons_list_3 = []
+    def verify_gift_card_taps(self):
+        self.page.wait_for_timeout(2000)
+        three_buttons = self.page.locator("#nav-tab li").all()
+        taps_list_3 = []
         for b in three_buttons:
-           buttons_list_3.append(b)
-        len_button_list=len(buttons_list_3)
-        if len_button_list==3:
-            print(f"There are 3 buttons")
+            taps_list_3.append(b)
+        len_button_list = len(taps_list_3)
+        if len_button_list == 3:
+            print("There are 3 buttons")
         else:
             print(f"There are {len_button_list} buttons")
+        return len_button_list
 
-    def verify_woman_title(self):
+
+    #grt woman text
+    def get_woman_text(self):
         button_1 = self.page.get_by_role("button", name="Menu")
         button_1.click()
         woman_title=self.page.get_by_role("link",name="WOMAN").inner_text()

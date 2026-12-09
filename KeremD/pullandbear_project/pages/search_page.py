@@ -11,3 +11,11 @@ class SearchPage:
         search_field_1.fill("coat")
         search_field_2=self.page.locator("[class='button-search']")
         search_field_2.click()
+
+    def verify_price_contain(self):
+        price = self.page.query_selector_all("[class='price']")
+        prices_text = []
+        for p in price:
+            text = p.inner_text()
+            prices_text.append(text)
+        return prices_text
