@@ -7,5 +7,5 @@ class TestLogin:
         page.goto("https://www.pullandbear.com/us/woman-n6417")
         login_page=LoginPage(page)
         login_page.log_in_page()
-        assert login_page!="https://www.pullandbear.com/us/woman-n6417","login test faild"
+        assert login_page!="https://www.pullandbear.com/us/woman-n6417","login test failed "
         print("Test end from test")
